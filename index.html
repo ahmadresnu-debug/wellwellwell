@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Would You Date Me?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #FAEEE6;
+    }
+    #content {
+      border: 1px solid transparent;
+      background-color: #FFC0CB;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      padding: 20px;
+      text-align: center;
+    }
+    #yesButton, #noButton {
+      font-size: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      padding: 15px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yesButton { background-color: #4CAF50; color: white; }
+    #noButton { background-color: #f44336; color: white; }
+    #noButton:disabled { background-color: #ddd; color: #666; box-shadow: none; }
+    #yesButton:hover, #noButton:hover {
+      box-shadow: 0 12px 20px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
+    }
+  </style>
+</head>
+<body>
+  <div id="content">
+    <h2 id="question">Bo, Lu suka gak sama gua?</h2>
+    <button id="yesButton">Ya</button>
+    <button id="noButton">Najis</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    var noClickCount = 0;
+    var yesButton = document.getElementById('yesButton');
+    var noButton = document.getElementById('noButton');
+    var message = document.getElementById('message');
+
+    noButton.addEventListener('click', function() {
+      noClickCount++;
+      if (noClickCount == 1) {
+        yesButton.style.fontSize = '30px';
+      } else if (noClickCount == 2) {
+        this.style.fontSize = '10px';
+        yesButton.style.fontSize = '40px';
+      } else if (noClickCount == 3) {
+        yesButton.style.fontSize = '90px';
+        this.style.fontSize = '7px';
+      } else if (noClickCount >= 4 && noClickCount < 15) {
+        this.style.position = 'absolute';
+        this.style.left = Math.random() * window.innerWidth + 'px';
+        this.style.top = Math.random() * window.innerHeight + 'px';
+      } else if (noClickCount == 15) {
+        message.innerText = 'yah tombolnya rusak :c';
+        this.disabled = true;
+      }
+    });
+
+    yesButton.addEventListener('click', function() {
+      // langsung pindah ke halaman surat + auto start
+      window.location.href = "letter.html?auto=1";
+    });
+  </script>
+</body>
+</html>
